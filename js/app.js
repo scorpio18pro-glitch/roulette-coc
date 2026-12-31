@@ -2,14 +2,15 @@ import {
   TOWN_HALLS,
   TOURNAMENT_ROUNDS,
   TROOPS,
+  SUPER_TROOPS,
   SPELLS,
   HEROES,
   HERO_EQUIPMENT,
   HERO_PETS,
   buildFallbackDataUri,
-} from './data.js?v=20261231f';
-import { SoundEngine } from './audio.js?v=20261231f';
-import { RouletteWheel } from './wheel.js?v=20261231f';
+} from './data.js?v=20261231g';
+import { SoundEngine } from './audio.js?v=20261231g';
+import { RouletteWheel } from './wheel.js?v=20261231g';
 
 /* ---------- Application State ---------- */
 const state = {
@@ -18,6 +19,7 @@ const state = {
   round: 'quarters',        // 'quarters' | 'semis' | 'finals'
   mode: 'balanced',         // 'balanced' | 'chaos'
   noDuplicates: true,
+  superTroopsEnabled: false,// Super Sauna (TH11+, max 2 distinct Super Troops per army)
   equipmentMode: 'off',     // 'off' | 'common' | 'all'
   petsEnabled: false,       // true | false (Pet House unlocks at TH14+)
   phase: 'troops',          // 'troops' | 'spells' | 'heroes'
@@ -38,8 +40,10 @@ const el = {
   thStrip: document.getElementById('thStrip'),
   btnToggleHighTh: document.getElementById('btnToggleHighTh'),
   chkNoDuplicates: document.getElementById('chkNoDuplicates'),
+  chkSuperTroops: document.getElementById('chkSuperTroops'),
   chkPetsEnabled: document.getElementById('chkPetsEnabled'),
   eqThHint: document.getElementById('eqThHint'),
+  superThHint: document.getElementById('superThHint'),
   petsThHint: document.getElementById('petsThHint'),
   tabTroops: document.getElementById('tabTroops'),
   tabSpells: document.getElementById('tabSpells'),
@@ -141,8 +145,14 @@ function getRemainingSpace(phase = state.phase) {
   return Math.max(0, getPhaseCapacity(phase) - getUsedSpace(phase));
 }
 
+function isSuperTroopsActiveForTh() {
+  return state.superTroopsEnabled && state.th >= 11;
+}
+
 function getCatalogForPhase(phase = state.phase) {
-  if (phase === 'troops') return TROOPS;
+  if (phase === 'troops') {
+    return isSuperTroopsActiveForTh() ? [...TROOPS, ...SUPER_TROOPS] : TROOPS;
+  }
   if (phase === 'spells') return SPELLS;
   return HEROES;
 }
@@ -240,9 +250,21 @@ function computeEligibleUnits(phase = state.phase) {
   }
 
   const catalog = getCatalogForPhase(phase);
-  const unlockedFitting = catalog.filter(
+  let unlockedFitting = catalog.filter(
     (u) => u.minTh <= state.th && u.space <= remaining
   );
+
+  // Authentic Clash of Clans rule: max 2 distinct Super Troops active in an army
+  if (phase === 'troops' && isSuperTroopsActiveForTh()) {
+    const activeSuperIds = new Set(
+      state.troopsArmy.filter((e) => e.unit.isSuper).map((e) => e.unit.id)
+    );
+    if (activeSuperIds.size >= 2) {
+      unlockedFitting = unlockedFitting.filter(
+        (u) => !u.isSuper || activeSuperIds.has(u.id)
+      );
+    }
+  }
 
   // Heroes are always unique
   if (phase === 'heroes') {
@@ -345,7 +367,7 @@ function showToast(message) {
 
 /* ---------- Asset Preloader ---------- */
 function preloadAllImages() {
-  const allUnits = [...TROOPS, ...SPELLS, ...HEROES];
+  const allUnits = [...TROOPS, ...SUPER_TROOPS, ...SPELLS, ...HEROES];
   allUnits.forEach((unit) => {
     const img = new Image();
     img.decoding = 'async';
@@ -395,6 +417,18 @@ function renderHeroOptionHints() {
     el.eqThHint.classList.add('hidden');
   }
 
+  // Super Sauna unlocks at TH11 (max 2 active)
+  if (state.th >= 11) {
+    const activeSupers = state.troopsArmy.filter((e) => e.unit.isSuper).length;
+    el.superThHint.textContent = state.superTroopsEnabled
+      ? `${activeSupers}/2`
+      : 'DISPO';
+    el.superThHint.classList.toggle('active', state.superTroopsEnabled);
+  } else {
+    el.superThHint.textContent = 'TH11+';
+    el.superThHint.classList.remove('active');
+  }
+
   // Pet House unlocks at TH14
   if (state.th >= 14) {
     el.petsThHint.textContent = state.petsEnabled ? 'ACTIF' : 'DISPO';
@@ -408,6 +442,8 @@ function renderHeroOptionHints() {
     b.classList.toggle('active', b.dataset.eq === state.equipmentMode);
     b.disabled = state.busy;
   });
+  el.chkSuperTroops.checked = state.superTroopsEnabled;
+  el.chkSuperTroops.disabled = state.busy;
   el.chkPetsEnabled.checked = state.petsEnabled;
   el.chkPetsEnabled.disabled = state.busy;
 }
@@ -480,9 +516,11 @@ function renderArmyGrid(container, armyList, phase) {
     const typeClass =
       phase === 'heroes'
         ? 'hero-unit'
-        : unit.type === 'dark'
-          ? 'dark-unit'
-          : 'elixir-unit';
+        : unit.isSuper
+          ? 'super-unit'
+          : unit.type === 'dark'
+            ? 'dark-unit'
+            : 'elixir-unit';
     card.className = `unit-card ${typeClass}`;
 
     const badge = document.createElement('span');
@@ -530,11 +568,26 @@ function renderArmyGrid(container, armyList, phase) {
           entry.equipment.forEach((eq) => {
             const tag = document.createElement('div');
             tag.className = `loadout-tag${eq.rarity === 'epic' ? ' epic' : ''}`;
-            const dot = document.createElement('span');
-            dot.className = 'loadout-dot';
+            if (eq.image) {
+              const icon = document.createElement('img');
+              icon.className = 'loadout-icon';
+              icon.src = eq.image;
+              icon.alt = eq.nameFr;
+              icon.loading = 'lazy';
+              icon.onerror = () => {
+                const dot = document.createElement('span');
+                dot.className = 'loadout-dot';
+                icon.replaceWith(dot);
+              };
+              tag.appendChild(icon);
+            } else {
+              const dot = document.createElement('span');
+              dot.className = 'loadout-dot';
+              tag.appendChild(dot);
+            }
             const text = document.createElement('span');
             text.textContent = eq.nameFr;
-            tag.append(dot, text);
+            tag.appendChild(text);
             loadoutWrap.appendChild(tag);
           });
         }
@@ -542,11 +595,26 @@ function renderArmyGrid(container, armyList, phase) {
         if (hasPet) {
           const petTag = document.createElement('div');
           petTag.className = 'loadout-tag pet';
-          const dot = document.createElement('span');
-          dot.className = 'loadout-dot';
+          if (entry.pet.image) {
+            const icon = document.createElement('img');
+            icon.className = 'loadout-icon';
+            icon.src = entry.pet.image;
+            icon.alt = entry.pet.nameFr;
+            icon.loading = 'lazy';
+            icon.onerror = () => {
+              const dot = document.createElement('span');
+              dot.className = 'loadout-dot';
+              icon.replaceWith(dot);
+            };
+            petTag.appendChild(icon);
+          } else {
+            const dot = document.createElement('span');
+            dot.className = 'loadout-dot';
+            petTag.appendChild(dot);
+          }
           const text = document.createElement('span');
-          text.textContent = `Familier : ${entry.pet.nameFr}`;
-          petTag.append(dot, text);
+          text.textContent = entry.pet.nameFr;
+          petTag.appendChild(text);
           loadoutWrap.appendChild(petTag);
         }
 
@@ -1082,6 +1150,23 @@ document.querySelectorAll('.eq-btn').forEach((btn) => {
       );
     }
   });
+});
+
+el.chkSuperTroops.addEventListener('change', () => {
+  if (state.busy) return;
+  state.superTroopsEnabled = el.chkSuperTroops.checked;
+  if (!state.superTroopsEnabled && state.pendingUnit && state.pendingUnit.isSuper) {
+    state.pendingUnit = null;
+  }
+  renderAll();
+
+  if (!state.superTroopsEnabled) {
+    showToast('Super Troupes désactivées');
+  } else if (state.th < 11) {
+    showToast('Super Troupes activées (disponibles dès TH11, max 2 par armée)');
+  } else {
+    showToast('Super Troupes activées (max 2 différentes par armée)');
+  }
 });
 
 el.chkPetsEnabled.addEventListener('change', () => {

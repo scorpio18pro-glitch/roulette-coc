@@ -217,9 +217,11 @@ export class RouletteWheel {
         const unit = this.items[i];
         ctx.strokeStyle = isWinner
           ? '#F5C95A'
-          : unit.type === 'dark'
-            ? 'rgba(155, 93, 229, 0.65)'
-            : 'rgba(232, 184, 75, 0.55)';
+          : unit.isSuper
+            ? 'rgba(249, 115, 22, 0.85)'
+            : unit.type === 'dark'
+              ? 'rgba(155, 93, 229, 0.65)'
+              : 'rgba(232, 184, 75, 0.55)';
       } else {
         ctx.strokeStyle = isWinner
           ? '#FF5252'

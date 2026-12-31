@@ -828,29 +828,44 @@ button:disabled {
   box-shadow: inset 0 1px 0 rgba(245, 201, 90, 0.16);
 }
 
+.unit-card.super-unit {
+  border-top: 2px solid #F97316;
+  background: linear-gradient(180deg, #211815 0%, #111520 100%);
+  box-shadow: inset 0 1px 0 rgba(249, 115, 22, 0.25);
+}
+
 /* Hero Loadout (Equipment + Pet) inside Hero Cards */
 .card-loadout {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   margin: 0 0 8px;
 }
 
 .loadout-tag {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 6px;
   width: 100%;
-  padding: 3px 6px;
-  border-radius: 6px;
-  background: rgba(11, 13, 18, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(11, 13, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.7rem;
   font-weight: 600;
   color: #D0D7E5;
-  line-height: 1.2;
+  line-height: 1.18;
+  text-align: left;
+}
+
+.loadout-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
 }
 
 .loadout-tag.epic {
