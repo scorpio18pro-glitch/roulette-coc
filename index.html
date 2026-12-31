@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D12" />
+  <title>CoC Random Army Roulette — 1v1 Tournament Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z"/>
+            <path d="M9.5 12l2 2 3.5-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CoC Random Army Roulette</h1>
+          <p class="brand-subtitle">Tournois 1v1 • Générateur d'armées aléatoires</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="round-selector" role="group" aria-label="Phase du tournoi">
+          <button type="button" class="round-btn active" data-round="quarters">Quarts</button>
+          <button type="button" class="round-btn" data-round="semis">Demies</button>
+          <button type="button" class="round-btn" data-round="finals">Finale</button>
+        </div>
+
+        <button type="button" id="btnObsMode" class="icon-btn" title="Mode compact OBS / YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2"/>
+            <path d="M8 20h8"/>
+            <path d="M12 18v2"/>
+          </svg>
+          <span>OBS</span>
+        </button>
+
+        <button type="button" id="btnMute" class="icon-btn" aria-pressed="false" title="Activer / couper le son">
+          <svg id="iconSoundOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <span id="muteLabel">Son</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Configuration Bar -->
+    <section class="controls-panel" aria-label="Paramètres du tirage">
+      <div class="controls-row">
+        <div class="control-group">
+          <span class="control-label">HDV</span>
+          <div id="thStrip" class="th-strip"></div>
+          <button type="button" id="btnToggleHighTh" class="th-more-btn">TH12–TH16 +</button>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Mode</span>
+          <div class="segmented" role="group" aria-label="Mode de tirage">
+            <button type="button" class="seg-btn active" data-mode="balanced">Équilibré</button>
+            <button type="button" class="seg-btn" data-mode="chaos">Chaos Total</button>
+          </div>
+
+          <label class="switch-control" title="Évite les doublons ; réactive automatiquement les petites unités s'il reste 1 à 4 places">
+            <input type="checkbox" id="chkNoDuplicates" checked />
+            <span class="switch-text">Sans doublons</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Phase Tabs: Troops / Spells -->
+      <div class="phase-grid">
+        <button type="button" id="tabTroops" class="phase-tab active" data-phase="troops">
+          <div class="phase-tab-head">
+            <span class="phase-name">Camps Militaires (Troupes)</span>
+            <span id="troopsCounter" class="phase-counter">0 / 200</span>
+          </div>
+          <div class="progress-track">
+            <div id="troopsProgress" class="progress-fill"></div>
+          </div>
+        </button>
+
+        <button type="button" id="tabSpells" class="phase-tab" data-phase="spells">
+          <div class="phase-tab-head">
+            <span class="phase-name">Usine de Sorts</span>
+            <span id="spellsCounter" class="phase-counter">0 / 7</span>
+          </div>
+          <div class="progress-track">
+            <div id="spellsProgress" class="progress-fill"></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status Banner (e.g. Filler Protection Active) -->
+    <div id="statusBanner" class="status-banner hidden" role="status">
+      <span id="statusBannerText"></span>
+    </div>
+
+    <!-- Dual Roulette Arena -->
+    <section class="arena-grid" aria-label="Roulettes de tirage">
+      <!-- Wheel 1: Unit -->
+      <div class="wheel-panel">
+        <div class="wheel-header">
+          <div>
+            <span class="wheel-step-badge">Roulette 1</span>
+            <h2 id="unitWheelTitle" class="wheel-title">Troupe</h2>
+          </div>
+          <span id="unitPoolMeta" class="wheel-meta">0 éligibles</span>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="unitWheelCanvas" class="wheel-canvas"></canvas>
+        </div>
+
+        <div class="wheel-result-bar">
+          <div class="result-unit-info">
+            <img id="selectedUnitThumb" class="result-thumb" alt="" style="display:none" />
+            <span id="selectedUnitName" class="result-name">Prêt pour le tirage</span>
+          </div>
+          <span id="selectedUnitSpace" class="result-sub">—</span>
+        </div>
+
+        <button type="button" id="btnSpinUnit" class="btn btn-gold btn-full">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-6.22-8.56"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>Lancer Roulette 1</span>
+        </button>
+      </div>
+
+      <!-- Wheel 2: Quantity -->
+      <div class="wheel-panel">
+        <div class="wheel-header">
+          <div>
+            <span class="wheel-step-badge red">Roulette 2</span>
+            <h2 class="wheel-title">Quantité</h2>
+          </div>
+          <span id="qtyPoolMeta" class="wheel-meta">En attente d'unité</span>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-pointer red" aria-hidden="true"></div>
+          <canvas id="qtyWheelCanvas" class="wheel-canvas"></canvas>
+        </div>
+
+        <div class="wheel-result-bar">
+          <span id="selectedQtyLabel" class="result-name">Sélectionnez d'abord une unité</span>
+          <span id="selectedQtySub" class="result-sub">—</span>
+        </div>
+
+        <button type="button" id="btnSpinQty" class="btn btn-crimson btn-full" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span>Lancer Roulette 2</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Action Toolbar -->
+    <section class="action-toolbar" aria-label="Actions rapides">
+      <button type="button" id="btnQuickSpin" class="btn btn-crimson">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span>Spin Rapide</span>
+      </button>
+
+      <button type="button" id="btnAutoFill" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+        </svg>
+        <span>Remplir le reste auto</span>
+      </button>
+
+      <button type="button" id="btnCopyDiscord" class="btn btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Copier pour Discord (EN)</span>
+      </button>
+
+      <a id="btnOpenCoc" class="btn btn-coc disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" title="Importer directement cette armée dans Clash of Clans">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        <span>Ouvrir dans CoC</span>
+      </a>
+
+      <button type="button" id="btnReset" class="btn btn-ghost-danger" title="Réinitialiser l'armée complète">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/>
+          <path d="M14 11v6"/>
+        </svg>
+        <span>Vider</span>
+      </button>
+    </section>
+
+    <!-- Drawn Army Display -->
+    <section class="army-panel" aria-label="Armée tirée">
+      <div class="army-section">
+        <div class="army-section-head">
+          <h3 class="army-section-title">
+            <span>Troupes</span>
+            <span id="armyTroopsPill" class="army-cap-pill">0 / 200</span>
+          </h3>
+          <button type="button" id="btnClearTroops" class="icon-btn">Vider troupes</button>
+        </div>
+        <div id="troopsGrid" class="cards-grid"></div>
+      </div>
+
+      <div class="army-section">
+        <div class="army-section-head">
+          <h3 class="army-section-title">
+            <span>Sorts</span>
+            <span id="armySpellsPill" class="army-cap-pill">0 / 7</span>
+          </h3>
+          <button type="button" id="btnClearSpells" class="icon-btn">Vider sorts</button>
+        </div>
+        <div id="spellsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

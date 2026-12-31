@@ -1,0 +1,6 @@
+# Ignore heavy unoptimized source PNG packs so GitHub Pages stays ultra-light
+assets/Assets*/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
