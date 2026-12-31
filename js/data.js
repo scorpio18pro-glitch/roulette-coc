@@ -5,7 +5,7 @@
 
 export const TOWN_HALLS = [
   { th: 7,  label: 'TH7',  troopCap: 200, spellCap: 6,  heroCap: 1 },
-  { th: 8,  label: 'TH8',  troopCap: 200, spellCap: 7,  heroCap: 2 },
+  { th: 8,  label: 'TH8',  troopCap: 200, spellCap: 7,  heroCap: 1 },
   { th: 9,  label: 'TH9',  troopCap: 220, spellCap: 9,  heroCap: 2 },
   { th: 10, label: 'TH10', troopCap: 240, spellCap: 11, heroCap: 2 },
   { th: 11, label: 'TH11', troopCap: 260, spellCap: 11, heroCap: 3 },
