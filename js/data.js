@@ -631,6 +631,7 @@ export const HEROES = [
   },
   {
     id: 'dragon_duke',
+    cocId: 7,
     nameFr: 'Duc Dragon',
     nameEn: 'Dragon Duke',
     space: 1,
@@ -641,6 +642,82 @@ export const HEROES = [
     balancedMax: 1,
     image: null,
   },
+];
+
+/**
+ * Hero Equipment dataset (Blacksmith — unlocks at TH8)
+ * Verified Supercell CopyArmy IDs (GlobalID - 90000000) & Blacksmith unlock THs.
+ */
+export const HERO_EQUIPMENT = [
+  // Barbarian King (cocId hero: 0)
+  { id: 'barbarian_puppet', cocId: 0,  heroId: 'barbarian_king', rarity: 'common', minTh: 8,  nameFr: 'Marionnette barbare',    nameEn: 'Barbarian Puppet' },
+  { id: 'rage_vial',        cocId: 1,  heroId: 'barbarian_king', rarity: 'common', minTh: 8,  nameFr: 'Fiole de rage',          nameEn: 'Rage Vial' },
+  { id: 'earthquake_boots', cocId: 8,  heroId: 'barbarian_king', rarity: 'common', minTh: 8,  nameFr: 'Bottes sismiques',       nameEn: 'Earthquake Boots' },
+  { id: 'vampstache',       cocId: 11, heroId: 'barbarian_king', rarity: 'common', minTh: 10, nameFr: 'Moustache vampirique',   nameEn: 'Vampstache' },
+  { id: 'giant_gauntlet',   cocId: 10, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Gantelet géant',         nameEn: 'Giant Gauntlet' },
+  { id: 'spiky_ball',       cocId: 14, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Boule à pointes',        nameEn: 'Spiky Ball' },
+  { id: 'snake_bracelet',   cocId: 32, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Bracelet serpent',       nameEn: 'Snake Bracelet' },
+  { id: 'stick_horse',      cocId: 51, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Cheval-bâton',           nameEn: 'Stick Horse' },
+
+  // Archer Queen (cocId hero: 1)
+  { id: 'archer_puppet',     cocId: 2,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: 'Marionnette archère',  nameEn: 'Archer Puppet' },
+  { id: 'invisibility_vial', cocId: 3,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: "Fiole d'invisibilité", nameEn: 'Invisibility Vial' },
+  { id: 'giant_arrow',       cocId: 17, heroId: 'archer_queen', rarity: 'common', minTh: 9,  nameFr: 'Flèche géante',        nameEn: 'Giant Arrow' },
+  { id: 'healer_puppet',     cocId: 20, heroId: 'archer_queen', rarity: 'common', minTh: 12, nameFr: 'Marionnette guériss.', nameEn: 'Healer Puppet' },
+  { id: 'frozen_arrow',      cocId: 15, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Flèche glaciale',      nameEn: 'Frozen Arrow' },
+  { id: 'magic_mirror',      cocId: 39, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Miroir magique',       nameEn: 'Magic Mirror' },
+  { id: 'action_figure',     cocId: 48, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Figurine articulée',   nameEn: 'Action Figure' },
+
+  // Minion Prince (cocId hero: 6)
+  { id: 'henchmen_puppet', cocId: 42, heroId: 'minion_prince', rarity: 'common', minTh: 9,  nameFr: 'Marionnette sbires',  nameEn: 'Henchmen Puppet' },
+  { id: 'dark_orb',        cocId: 43, heroId: 'minion_prince', rarity: 'common', minTh: 9,  nameFr: 'Orbe sombre',         nameEn: 'Dark Orb' },
+  { id: 'metal_pants',     cocId: 44, heroId: 'minion_prince', rarity: 'common', minTh: 10, nameFr: 'Pantalon de métal',   nameEn: 'Metal Pants' },
+  { id: 'noble_iron',      cocId: 47, heroId: 'minion_prince', rarity: 'common', minTh: 12, nameFr: 'Fer noble',           nameEn: 'Noble Iron' },
+  { id: 'dark_crown',      cocId: 35, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Couronne sombre',     nameEn: 'Dark Crown' },
+  { id: 'meteor_staff',    cocId: 49, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Bâton météore',       nameEn: 'Meteor Staff' },
+  { id: 'portal_pendant',  cocId: 61, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Pendentif portail',   nameEn: 'Portal Pendant' },
+
+  // Grand Warden (cocId hero: 2)
+  { id: 'eternal_tome',    cocId: 4,  heroId: 'grand_warden', rarity: 'common', minTh: 11, nameFr: 'Tome éternel',         nameEn: 'Eternal Tome' },
+  { id: 'life_gem',        cocId: 5,  heroId: 'grand_warden', rarity: 'common', minTh: 11, nameFr: 'Gemme de vie',         nameEn: 'Life Gem' },
+  { id: 'rage_gem',        cocId: 24, heroId: 'grand_warden', rarity: 'common', minTh: 11, nameFr: 'Gemme de rage',        nameEn: 'Rage Gem' },
+  { id: 'healing_tome',    cocId: 34, heroId: 'grand_warden', rarity: 'common', minTh: 13, nameFr: 'Tome de soin',         nameEn: 'Healing Tome' },
+  { id: 'fireball',        cocId: 22, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Boule de feu',         nameEn: 'Fireball' },
+  { id: 'lavaloon_puppet', cocId: 41, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Marionnette molosse',  nameEn: 'Lavaloon Puppet' },
+  { id: 'heroic_torch',    cocId: 19, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Torche héroïque',      nameEn: 'Heroic Torch' },
+
+  // Royal Champion (cocId hero: 4)
+  { id: 'seeking_shield',   cocId: 6,  heroId: 'royal_champion', rarity: 'common', minTh: 13, nameFr: 'Bouclier chercheur',  nameEn: 'Seeking Shield' },
+  { id: 'royal_gem',        cocId: 7,  heroId: 'royal_champion', rarity: 'common', minTh: 13, nameFr: 'Gemme royale',        nameEn: 'Royal Gem' },
+  { id: 'hog_rider_puppet', cocId: 9,  heroId: 'royal_champion', rarity: 'common', minTh: 14, nameFr: 'Marionnette cochons', nameEn: 'Hog Rider Puppet' },
+  { id: 'haste_vial',       cocId: 12, heroId: 'royal_champion', rarity: 'common', minTh: 15, nameFr: 'Fiole précipitation', nameEn: 'Haste Vial' },
+  { id: 'rocket_spear',     cocId: 13, heroId: 'royal_champion', rarity: 'epic',   minTh: 13, nameFr: 'Lance-fusées',        nameEn: 'Rocket Spear' },
+  { id: 'electro_boots',    cocId: 40, heroId: 'royal_champion', rarity: 'epic',   minTh: 13, nameFr: 'Électro-bottes',      nameEn: 'Electro Boots' },
+  { id: 'frost_flake',      cocId: 50, heroId: 'royal_champion', rarity: 'epic',   minTh: 13, nameFr: 'Flocon de givre',     nameEn: 'Frost Flake' },
+
+  // Dragon Duke (cocId hero: 7)
+  { id: 'fire_heart',      cocId: 52, heroId: 'dragon_duke', rarity: 'common', minTh: 15, nameFr: 'Cœur de feu',      nameEn: 'Fire Heart' },
+  { id: 'flame_blower',    cocId: 57, heroId: 'dragon_duke', rarity: 'common', minTh: 15, nameFr: 'Souffle ardent',   nameEn: 'Flame Blower' },
+  { id: 'stun_blaster',    cocId: 56, heroId: 'dragon_duke', rarity: 'common', minTh: 16, nameFr: 'Canon paralysant', nameEn: 'Stun Blaster' },
+  { id: 'rocket_backpack', cocId: 53, heroId: 'dragon_duke', rarity: 'epic',   minTh: 15, nameFr: 'Sac-fusée',        nameEn: 'Rocket Backpack' },
+  { id: 'revenge_deck',    cocId: 60, heroId: 'dragon_duke', rarity: 'epic',   minTh: 15, nameFr: 'Deck vengeance',   nameEn: 'Revenge Deck' },
+];
+
+/**
+ * Hero Pets dataset (Pet House — unlocks at TH14)
+ * Verified Supercell CopyArmy IDs (GlobalID - 73000000) & Pet House unlock THs.
+ */
+export const HERO_PETS = [
+  { id: 'lassi',         cocId: 0,  minTh: 14, nameFr: 'L.A.S.S.I',         nameEn: 'L.A.S.S.I' },
+  { id: 'mighty_yak',    cocId: 1,  minTh: 14, nameFr: 'Yak puissant',      nameEn: 'Mighty Yak' },
+  { id: 'electro_owl',   cocId: 2,  minTh: 14, nameFr: 'Électro-hibou',     nameEn: 'Electro Owl' },
+  { id: 'unicorn',       cocId: 3,  minTh: 14, nameFr: 'Licorne',           nameEn: 'Unicorn' },
+  { id: 'phoenix',       cocId: 4,  minTh: 15, nameFr: 'Phénix',            nameEn: 'Phoenix' },
+  { id: 'poison_lizard', cocId: 7,  minTh: 15, nameFr: 'Lézard venimeux',   nameEn: 'Poison Lizard' },
+  { id: 'diggy',         cocId: 8,  minTh: 15, nameFr: 'Diggy',             nameEn: 'Diggy' },
+  { id: 'frosty',        cocId: 9,  minTh: 15, nameFr: 'Givrix',            nameEn: 'Frosty' },
+  { id: 'spirit_fox',    cocId: 10, minTh: 16, nameFr: 'Renard spirituel',  nameEn: 'Spirit Fox' },
+  { id: 'angry_jelly',   cocId: 11, minTh: 16, nameFr: 'Méduse furieuse',   nameEn: 'Angry Jelly' },
 ];
 
 /**

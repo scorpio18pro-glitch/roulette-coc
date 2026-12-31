@@ -4,10 +4,12 @@ import {
   TROOPS,
   SPELLS,
   HEROES,
+  HERO_EQUIPMENT,
+  HERO_PETS,
   buildFallbackDataUri,
-} from './data.js?v=20261231e';
-import { SoundEngine } from './audio.js?v=20261231e';
-import { RouletteWheel } from './wheel.js?v=20261231e';
+} from './data.js?v=20261231f';
+import { SoundEngine } from './audio.js?v=20261231f';
+import { RouletteWheel } from './wheel.js?v=20261231f';
 
 /* ---------- Application State ---------- */
 const state = {
@@ -16,10 +18,12 @@ const state = {
   round: 'quarters',        // 'quarters' | 'semis' | 'finals'
   mode: 'balanced',         // 'balanced' | 'chaos'
   noDuplicates: true,
+  equipmentMode: 'off',     // 'off' | 'common' | 'all'
+  petsEnabled: false,       // true | false (Pet House unlocks at TH14+)
   phase: 'troops',          // 'troops' | 'spells' | 'heroes'
   troopsArmy: [],           // [{ unit, qty }]
   spellsArmy: [],           // [{ unit, qty }]
-  heroesArmy: [],           // [{ unit, qty: 1 }]
+  heroesArmy: [],           // [{ unit, qty: 1, equipment: [], pet: null }]
   pendingUnit: null,        // Unit rolled on Wheel 1 awaiting Wheel 2
   busy: false,              // Locks controls during spin animations
   fillerFallbackActive: false,
@@ -34,6 +38,9 @@ const el = {
   thStrip: document.getElementById('thStrip'),
   btnToggleHighTh: document.getElementById('btnToggleHighTh'),
   chkNoDuplicates: document.getElementById('chkNoDuplicates'),
+  chkPetsEnabled: document.getElementById('chkPetsEnabled'),
+  eqThHint: document.getElementById('eqThHint'),
+  petsThHint: document.getElementById('petsThHint'),
   tabTroops: document.getElementById('tabTroops'),
   tabSpells: document.getElementById('tabSpells'),
   tabHeroes: document.getElementById('tabHeroes'),
@@ -140,10 +147,91 @@ function getCatalogForPhase(phase = state.phase) {
   return HEROES;
 }
 
+function shuffleCopy(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/* ---------- Hero Equipment & Pets Randomizers ---------- */
+function isEquipmentActiveForTh() {
+  return state.equipmentMode !== 'off' && state.th >= 8;
+}
+
+function isPetsActiveForTh() {
+  return state.petsEnabled && state.th >= 14;
+}
+
+function pickRandomEquipmentForHero(heroId) {
+  if (!isEquipmentActiveForTh()) return [];
+  const pool = HERO_EQUIPMENT.filter((eq) => {
+    if (eq.heroId !== heroId) return false;
+    if (eq.minTh > state.th) return false;
+    if (state.equipmentMode === 'common' && eq.rarity !== 'common') return false;
+    return true;
+  });
+
+  if (pool.length < 2) return pool;
+  return shuffleCopy(pool).slice(0, 2);
+}
+
+function pickRandomPet(usedPetIds = new Set()) {
+  if (!isPetsActiveForTh()) return null;
+  const pool = HERO_PETS.filter(
+    (pet) => pet.minTh <= state.th && !usedPetIds.has(pet.id)
+  );
+  if (pool.length === 0) return null;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function syncHeroLoadouts({ updateEquipment = false, updatePets = false }) {
+  const usedPets = new Set();
+  if (!updatePets) {
+    state.heroesArmy.forEach((entry) => {
+      if (entry.pet) usedPets.add(entry.pet.id);
+    });
+  }
+
+  state.heroesArmy.forEach((entry) => {
+    if (updateEquipment) {
+      entry.equipment = pickRandomEquipmentForHero(entry.unit.id);
+    }
+    if (updatePets) {
+      const pet = pickRandomPet(usedPets);
+      entry.pet = pet;
+      if (pet) usedPets.add(pet.id);
+    }
+  });
+}
+
+function rerollSingleHeroLoadout(heroId) {
+  if (state.busy) return;
+  const entry = state.heroesArmy.find((e) => e.unit.id === heroId);
+  if (!entry) return;
+
+  if (isEquipmentActiveForTh()) {
+    entry.equipment = pickRandomEquipmentForHero(heroId);
+  }
+  if (isPetsActiveForTh()) {
+    const otherPets = new Set(
+      state.heroesArmy
+        .filter((e) => e.unit.id !== heroId && e.pet)
+        .map((e) => e.pet.id)
+    );
+    const nextPet = pickRandomPet(otherPets);
+    if (nextPet) entry.pet = nextPet;
+  }
+
+  sound.playSelect(false);
+  renderAll();
+  showToast(`Équipement / familier relancé pour ${entry.unit.nameFr}`);
+}
+
 /**
  * Computes eligible units for the current phase, TH, remaining space, and No-Duplicates setting.
- * - Heroes are always unique (max x1 per hero).
- * - For Troops/Spells with No-Duplicates ON: automatically re-enables small filler units when 1–4 spaces remain.
  */
 function computeEligibleUnits(phase = state.phase) {
   const remaining = getRemainingSpace(phase);
@@ -227,6 +315,19 @@ function addUnitToArmy(unit, qty, phase = state.phase) {
   if (existing) {
     if (phase === 'heroes') return;
     existing.qty += qty;
+    return;
+  }
+
+  if (phase === 'heroes') {
+    const usedPets = new Set(
+      state.heroesArmy.filter((e) => e.pet).map((e) => e.pet.id)
+    );
+    army.push({
+      unit,
+      qty: 1,
+      equipment: pickRandomEquipmentForHero(unit.id),
+      pet: pickRandomPet(usedPets),
+    });
   } else {
     army.push({ unit, qty });
   }
@@ -282,6 +383,33 @@ function renderThButtons() {
   });
 
   el.btnToggleHighTh.textContent = state.showHighTh ? 'Masquer TH12–16' : 'TH12–TH16 +';
+}
+
+function renderHeroOptionHints() {
+  // Blacksmith unlocks at TH8
+  if (state.th < 8) {
+    el.eqThHint.classList.remove('hidden');
+    el.eqThHint.classList.remove('active');
+    el.eqThHint.textContent = 'TH8+';
+  } else {
+    el.eqThHint.classList.add('hidden');
+  }
+
+  // Pet House unlocks at TH14
+  if (state.th >= 14) {
+    el.petsThHint.textContent = state.petsEnabled ? 'ACTIF' : 'DISPO';
+    el.petsThHint.classList.toggle('active', state.petsEnabled);
+  } else {
+    el.petsThHint.textContent = 'TH14+';
+    el.petsThHint.classList.remove('active');
+  }
+
+  document.querySelectorAll('.eq-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.eq === state.equipmentMode);
+    b.disabled = state.busy;
+  });
+  el.chkPetsEnabled.checked = state.petsEnabled;
+  el.chkPetsEnabled.disabled = state.busy;
 }
 
 function renderCapacityBars() {
@@ -387,11 +515,58 @@ function renderArmyGrid(container, armyList, phase) {
     name.className = 'card-name';
     name.textContent = unit.nameFr;
 
+    card.append(badge, removeBtn, imgWrap, name);
+
+    // Hero Equipment & Pet Loadout tags inside Hero card
+    if (phase === 'heroes') {
+      const hasEq = Array.isArray(entry.equipment) && entry.equipment.length > 0;
+      const hasPet = Boolean(entry.pet);
+
+      if (hasEq || hasPet) {
+        const loadoutWrap = document.createElement('div');
+        loadoutWrap.className = 'card-loadout';
+
+        if (hasEq) {
+          entry.equipment.forEach((eq) => {
+            const tag = document.createElement('div');
+            tag.className = `loadout-tag${eq.rarity === 'epic' ? ' epic' : ''}`;
+            const dot = document.createElement('span');
+            dot.className = 'loadout-dot';
+            const text = document.createElement('span');
+            text.textContent = eq.nameFr;
+            tag.append(dot, text);
+            loadoutWrap.appendChild(tag);
+          });
+        }
+
+        if (hasPet) {
+          const petTag = document.createElement('div');
+          petTag.className = 'loadout-tag pet';
+          const dot = document.createElement('span');
+          dot.className = 'loadout-dot';
+          const text = document.createElement('span');
+          text.textContent = `Familier : ${entry.pet.nameFr}`;
+          petTag.append(dot, text);
+          loadoutWrap.appendChild(petTag);
+        }
+
+        card.appendChild(loadoutWrap);
+
+        const rerollBtn = document.createElement('button');
+        rerollBtn.type = 'button';
+        rerollBtn.className = 'card-reroll-btn';
+        rerollBtn.textContent = 'Relancer gear';
+        rerollBtn.disabled = state.busy;
+        rerollBtn.addEventListener('click', () => rerollSingleHeroLoadout(unit.id));
+        card.appendChild(rerollBtn);
+      }
+    }
+
     const space = document.createElement('div');
     space.className = 'card-space';
     space.textContent = phase === 'heroes' ? '1 héros' : `${totalSpace} pl.`;
 
-    card.append(badge, removeBtn, imgWrap, name, space);
+    card.appendChild(space);
     container.appendChild(card);
   });
 }
@@ -403,7 +578,6 @@ function renderWheelsAndControls() {
   const isFull = remaining === 0 || (isHeroPhase && units.length === 0);
   state.fillerFallbackActive = fillerReactivated;
 
-  // Status banner for 1-4 remaining spaces filler protection
   if (fillerReactivated && !isFull) {
     el.statusBanner.classList.remove('hidden');
     el.statusBannerText.textContent =
@@ -414,7 +588,6 @@ function renderWheelsAndControls() {
     el.statusBanner.classList.add('hidden');
   }
 
-  // Wheel 1 (Unit / Spell / Hero)
   const phaseTitles = { troops: 'Troupe', spells: 'Sort', heroes: 'Héros' };
   const phaseUnitWord = { troops: 'troupes', spells: 'sorts', heroes: 'héros' };
 
@@ -429,7 +602,6 @@ function renderWheelsAndControls() {
     unitWheel.setItems(units, isFull ? 'COMPLET' : 'AUCUNE UNITÉ');
   }
 
-  // Wheel 2 (Quantity) — disabled/informational in Heroes phase (always x1 unique)
   if (isHeroPhase) {
     state.pendingUnit = null;
     if (!qtyWheel.isSpinning) {
@@ -441,8 +613,18 @@ function renderWheelsAndControls() {
       : 'Chaque tirage ajoute 1 héros unique';
     el.selectedUnitSpace.textContent = isFull ? 'OK' : `${remaining} slot${remaining > 1 ? 's' : ''}`;
 
-    el.qtyPoolMeta.textContent = 'Automatique (x1)';
-    el.selectedQtyLabel.textContent = 'Quantité fixe : x1 par héros';
+    const gearSummary = [];
+    if (isEquipmentActiveForTh()) {
+      gearSummary.push(state.equipmentMode === 'common' ? 'Équip. Communs' : 'Tous Équip.');
+    }
+    if (isPetsActiveForTh()) {
+      gearSummary.push('Familiers');
+    }
+
+    el.qtyPoolMeta.textContent = gearSummary.length ? gearSummary.join(' + ') : 'Automatique (x1)';
+    el.selectedQtyLabel.textContent = gearSummary.length
+      ? `Auto : x1 + ${gearSummary.join(' + ')}`
+      : 'Quantité fixe : x1 par héros';
     el.selectedQtySub.textContent = 'Ajout direct';
   } else if (state.pendingUnit && remaining >= state.pendingUnit.space) {
     const qtyItems = buildQuantityOptions(state.pendingUnit, remaining);
@@ -490,7 +672,6 @@ function renderWheelsAndControls() {
     state.spellsArmy.length > 0 ||
     state.heroesArmy.length > 0;
 
-  // Button disabled states
   el.btnSpinUnit.disabled = state.busy || isFull || units.length === 0;
   el.btnSpinQty.disabled = state.busy || isHeroPhase || !state.pendingUnit || isFull;
   el.btnQuickSpin.disabled = state.busy || isFull || units.length === 0;
@@ -528,6 +709,7 @@ function renderMuteButton() {
 
 function renderAll() {
   renderThButtons();
+  renderHeroOptionHints();
   renderCapacityBars();
   renderArmyGrid(el.troopsGrid, state.troopsArmy, 'troops');
   renderArmyGrid(el.spellsGrid, state.spellsArmy, 'spells');
@@ -587,13 +769,12 @@ async function spinUnitWheel(durationMs = 2600) {
     return null;
   }
 
-  // Heroes are unique (x1) — add directly upon landing on Roulette 1
   if (state.phase === 'heroes') {
     addUnitToArmy(res.item, 1, 'heroes');
     const rem = getRemainingSpace('heroes');
     if (rem === 0) {
       sound.playComplete();
-      showToast(`Héros ajoutés : ${res.item.nameFr} (slots complets)`);
+      showToast(`Héros tiré : ${res.item.nameFr} (slots complets)`);
     } else {
       sound.playSelect(true);
       showToast(`Héros tiré : ${res.item.nameFr}`);
@@ -701,7 +882,7 @@ function autoFillSinglePhase(phase) {
 }
 
 /**
- * Generates or completes the ENTIRE army in one click: Troops + Spells + Heroes.
+ * Generates or completes the ENTIRE army in one click: Troops + Spells + Heroes (+ Equipment / Pets if enabled).
  * If everything is already 100% full, resets and rolls a brand-new complete army.
  */
 function autoFillCompleteArmy() {
@@ -731,14 +912,26 @@ function autoFillCompleteArmy() {
 }
 
 /**
- * Builds the official Supercell Clash of Clans deep link to copy heroes, troops & spells in-game.
- * Format: https://link.clashofclans.com/en?action=CopyArmy&army=h{heroIds}u{qty}x{id}-...s{qty}x{id}-...
- * Omitting p/e on heroes preserves each player's own equipped gear and pets.
+ * Builds the official Supercell Clash of Clans deep link:
+ * https://link.clashofclans.com/en?action=CopyArmy&army=h{heroId}[p{petId}][e{eq1}_{eq2}]-...u{qty}x{id}-...s{qty}x{id}-...
  */
 function buildCocArmyLink() {
   const heroesSegment = state.heroesArmy
     .filter((e) => typeof e.unit.cocId === 'number' && e.qty > 0)
-    .map((e) => `${e.unit.cocId}`)
+    .map((e) => {
+      let token = `${e.unit.cocId}`;
+      if (isPetsActiveForTh() && e.pet && typeof e.pet.cocId === 'number') {
+        token += `p${e.pet.cocId}`;
+      }
+      if (
+        isEquipmentActiveForTh() &&
+        Array.isArray(e.equipment) &&
+        e.equipment.length === 2
+      ) {
+        token += `e${e.equipment[0].cocId}_${e.equipment[1].cocId}`;
+      }
+      return token;
+    })
     .join('-');
 
   const troopsSegment = state.troopsArmy
@@ -790,7 +983,18 @@ function buildDiscordExportText() {
 
   if (state.heroesArmy.length > 0) {
     const heroesList = state.heroesArmy
-      .map((e) => e.unit.nameEn)
+      .map((e) => {
+        const extras = [];
+        if (isEquipmentActiveForTh() && e.equipment && e.equipment.length > 0) {
+          extras.push(e.equipment.map((eq) => eq.nameEn).join(' + '));
+        }
+        if (isPetsActiveForTh() && e.pet) {
+          extras.push(e.pet.nameEn);
+        }
+        return extras.length > 0
+          ? `${e.unit.nameEn} [${extras.join(' | ')}]`
+          : e.unit.nameEn;
+      })
       .join(', ');
     parts.push(`Heroes ${heroesUsed}/${heroesCap}: ${heroesList}`);
   }
@@ -857,6 +1061,42 @@ document.querySelectorAll('.seg-btn').forEach((btn) => {
     );
     renderWheelsAndControls();
   });
+});
+
+document.querySelectorAll('.eq-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (state.busy) return;
+    state.equipmentMode = btn.dataset.eq;
+    syncHeroLoadouts({ updateEquipment: true, updatePets: false });
+    renderAll();
+
+    if (state.equipmentMode === 'off') {
+      showToast('Équipements héros désactivés');
+    } else if (state.th < 8) {
+      showToast('Équipements activés (disponibles dès TH8)');
+    } else {
+      showToast(
+        state.equipmentMode === 'common'
+          ? 'Équipements héros : Communs uniquement'
+          : 'Équipements héros : Tous (avec Épiques)'
+      );
+    }
+  });
+});
+
+el.chkPetsEnabled.addEventListener('change', () => {
+  if (state.busy) return;
+  state.petsEnabled = el.chkPetsEnabled.checked;
+  syncHeroLoadouts({ updateEquipment: false, updatePets: true });
+  renderAll();
+
+  if (!state.petsEnabled) {
+    showToast('Familiers héros désactivés');
+  } else if (state.th < 14) {
+    showToast('Familiers activés (s’appliquent automatiquement dès TH14)');
+  } else {
+    showToast('Familiers héros activés (1 familier unique par héros)');
+  }
 });
 
 el.chkNoDuplicates.addEventListener('change', () => {

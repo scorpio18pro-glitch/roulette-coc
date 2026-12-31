@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/style.css?v=20261231e" />
+  <link rel="stylesheet" href="./css/style.css?v=20261231f" />
 </head>
 <body>
   <div class="app-shell">
@@ -81,6 +81,26 @@
           <label class="switch-control" title="Évite les doublons ; réactive automatiquement les petites unités s'il reste 1 à 4 places">
             <input type="checkbox" id="chkNoDuplicates" checked />
             <span class="switch-text">Sans doublons</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="controls-row controls-row-sub">
+        <div class="control-group">
+          <span class="control-label">Équipements héros</span>
+          <div class="segmented" role="group" aria-label="Mode équipements de héros">
+            <button type="button" class="eq-btn active" data-eq="off">Désactivé</button>
+            <button type="button" class="eq-btn" data-eq="common">Communs</button>
+            <button type="button" class="eq-btn" data-eq="all">Tous (Épiques)</button>
+          </div>
+          <span id="eqThHint" class="control-hint hidden">TH8+</span>
+        </div>
+
+        <div class="control-group">
+          <label class="switch-control" title="Associe aléatoirement 1 familier unique par héros (disponible dès TH14)">
+            <input type="checkbox" id="chkPetsEnabled" />
+            <span class="switch-text">Familiers héros</span>
+            <span id="petsThHint" class="control-hint">TH14+</span>
           </label>
         </div>
       </div>
@@ -273,6 +293,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=20261231e"></script>
+  <script type="module" src="./js/app.js?v=20261231f"></script>
 </body>
 </html>

@@ -307,6 +307,61 @@ button:disabled {
   box-shadow: inset 0 0 0 1px rgba(229, 57, 53, 0.55);
 }
 
+.controls-row-sub {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.eq-btn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.eq-btn:hover {
+  color: var(--text-primary);
+}
+
+.eq-btn.active[data-eq="off"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.eq-btn.active[data-eq="common"] {
+  background: var(--gold-dim);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(232, 184, 75, 0.45);
+}
+
+.eq-btn.active[data-eq="all"] {
+  background: rgba(155, 93, 229, 0.22);
+  color: #D8B4FE;
+  box-shadow: inset 0 0 0 1px rgba(155, 93, 229, 0.55);
+}
+
+.control-hint {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.control-hint.active {
+  background: rgba(34, 197, 94, 0.14);
+  color: #86EFAC;
+}
+
+.control-hint.hidden {
+  display: none;
+}
+
 /* Switch (Sans doublons) */
 .switch-control {
   display: inline-flex;
@@ -771,6 +826,82 @@ button:disabled {
 .unit-card.hero-unit {
   border-top: 2px solid rgba(245, 201, 90, 0.85);
   box-shadow: inset 0 1px 0 rgba(245, 201, 90, 0.16);
+}
+
+/* Hero Loadout (Equipment + Pet) inside Hero Cards */
+.card-loadout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 8px;
+}
+
+.loadout-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(11, 13, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #D0D7E5;
+  line-height: 1.2;
+}
+
+.loadout-tag.epic {
+  border-color: rgba(155, 93, 229, 0.45);
+  color: #E9D5FF;
+}
+
+.loadout-tag.pet {
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #BAE6FD;
+}
+
+.loadout-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--gold);
+}
+
+.loadout-tag.epic .loadout-dot {
+  background: #C084FC;
+}
+
+.loadout-tag.pet .loadout-dot {
+  background: #38BDF8;
+}
+
+.card-reroll-btn {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.card-reroll-btn:hover:not(:disabled) {
+  background: var(--gold-dim);
+  border-color: rgba(232, 184, 75, 0.45);
+  color: var(--gold-bright);
+}
+
+#heroesGrid {
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
 }
 
 /* Red xN badge top-left */
