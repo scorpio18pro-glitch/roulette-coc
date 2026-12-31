@@ -8,9 +8,9 @@ import {
   HERO_EQUIPMENT,
   HERO_PETS,
   buildFallbackDataUri,
-} from './data.js?v=20261231g';
-import { SoundEngine } from './audio.js?v=20261231g';
-import { RouletteWheel } from './wheel.js?v=20261231g';
+} from './data.js?v=20261231h';
+import { SoundEngine } from './audio.js?v=20261231h';
+import { RouletteWheel } from './wheel.js?v=20261231h';
 
 /* ---------- Application State ---------- */
 const state = {

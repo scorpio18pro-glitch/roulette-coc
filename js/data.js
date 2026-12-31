@@ -790,7 +790,7 @@ export const HEROES = [
     accent: '#E8B84B',
     monogram: 'BK',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/hero_barbarian_king.webp',
   },
   {
     id: 'archer_queen',
@@ -803,7 +803,7 @@ export const HEROES = [
     accent: '#C084FC',
     monogram: 'AQ',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/hero_archer_queen.webp',
   },
   {
     id: 'minion_prince',
@@ -816,7 +816,7 @@ export const HEROES = [
     accent: '#60A5FA',
     monogram: 'MP',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/hero_minion_prince_01_noshadow.webp',
   },
   {
     id: 'grand_warden',
@@ -829,7 +829,7 @@ export const HEROES = [
     accent: '#F59E0B',
     monogram: 'GW',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/hero_grand_warden.webp',
   },
   {
     id: 'royal_champion',
@@ -842,7 +842,7 @@ export const HEROES = [
     accent: '#EF4444',
     monogram: 'RC',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/hero_royal_champion.webp',
   },
   {
     id: 'dragon_duke',
@@ -855,7 +855,7 @@ export const HEROES = [
     accent: '#F97316',
     monogram: 'DD',
     balancedMax: 1,
-    image: null,
+    image: './assets/optimized/dd_icontall_alt.webp',
   },
 ];
 
@@ -870,18 +870,18 @@ export const HERO_EQUIPMENT = [
   { id: 'earthquake_boots', cocId: 8,  heroId: 'barbarian_king', rarity: 'common', minTh: 8,  nameFr: 'Bottes sismiques',       nameEn: 'Earthquake Boots',  image: './assets/optimized/hero_equipment_bk_earthquake_boots.webp' },
   { id: 'vampstache',       cocId: 11, heroId: 'barbarian_king', rarity: 'common', minTh: 10, nameFr: 'Moustache vampirique',   nameEn: 'Vampstache',        image: './assets/optimized/hero_equipment_bk_vampstache.webp' },
   { id: 'giant_gauntlet',   cocId: 10, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Gantelet géant',         nameEn: 'Giant Gauntlet',    image: './assets/optimized/hero_equipment_bq_giant_gauntlet.webp' },
-  { id: 'spiky_ball',       cocId: 14, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Boule à pointes',        nameEn: 'Spiky Ball',        image: null },
+  { id: 'spiky_ball',       cocId: 14, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Boule à pointes',        nameEn: 'Spiky Ball',        image: './assets/optimized/hero_equipment_bk_spiky_ball.webp' },
   { id: 'snake_bracelet',   cocId: 32, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Bracelet serpent',       nameEn: 'Snake Bracelet',    image: './assets/optimized/hero_equipment_bk_snakebracelet.webp' },
   { id: 'stick_horse',      cocId: 51, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Cheval-bâton',           nameEn: 'Stick Horse',       image: './assets/optimized/herogear_bk_stickfirehorse.webp' },
 
   // Archer Queen (cocId hero: 1)
-  { id: 'archer_puppet',     cocId: 2,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: 'Marionnette archère',  nameEn: 'Archer Puppet',     image: null },
-  { id: 'invisibility_vial', cocId: 3,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: "Fiole d'invisibilité", nameEn: 'Invisibility Vial', image: null },
-  { id: 'giant_arrow',       cocId: 17, heroId: 'archer_queen', rarity: 'common', minTh: 9,  nameFr: 'Flèche géante',        nameEn: 'Giant Arrow',       image: null },
-  { id: 'healer_puppet',     cocId: 20, heroId: 'archer_queen', rarity: 'common', minTh: 12, nameFr: 'Marionnette guériss.', nameEn: 'Healer Puppet',     image: null },
-  { id: 'frozen_arrow',      cocId: 15, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Flèche glaciale',      nameEn: 'Frozen Arrow',      image: null },
-  { id: 'magic_mirror',      cocId: 39, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Miroir magique',       nameEn: 'Magic Mirror',      image: null },
-  { id: 'action_figure',     cocId: 48, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Figurine articulée',   nameEn: 'Action Figure',     image: null },
+  { id: 'archer_puppet',     cocId: 2,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: 'Marionnette archère',  nameEn: 'Archer Puppet',     image: './assets/optimized/hero_equipment_aq_archer_puppet.webp' },
+  { id: 'invisibility_vial', cocId: 3,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: "Fiole d'invisibilité", nameEn: 'Invisibility Vial', image: './assets/optimized/hero_equipment_aq_invisibility_vial.webp' },
+  { id: 'giant_arrow',       cocId: 17, heroId: 'archer_queen', rarity: 'common', minTh: 9,  nameFr: 'Flèche géante',        nameEn: 'Giant Arrow',       image: './assets/optimized/hero_equipment_aq_giant_arrow.webp' },
+  { id: 'healer_puppet',     cocId: 20, heroId: 'archer_queen', rarity: 'common', minTh: 12, nameFr: 'Marionnette guériss.', nameEn: 'Healer Puppet',     image: './assets/optimized/hero_equipment_aq_healer_puppet.webp' },
+  { id: 'frozen_arrow',      cocId: 15, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Flèche glaciale',      nameEn: 'Frozen Arrow',      image: './assets/optimized/hero_equipment_aq_frozen_arrow.webp' },
+  { id: 'magic_mirror',      cocId: 39, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Miroir magique',       nameEn: 'Magic Mirror',      image: './assets/optimized/hero_equipment_aq_magic_mirror.webp' },
+  { id: 'action_figure',     cocId: 48, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Figurine articulée',   nameEn: 'Action Figure',     image: './assets/optimized/hero_equipment_aq_wweactionfigure.webp' },
 
   // Minion Prince (cocId hero: 6)
   { id: 'henchmen_puppet', cocId: 42, heroId: 'minion_prince', rarity: 'common', minTh: 9,  nameFr: 'Marionnette sbires',  nameEn: 'Henchmen Puppet', image: './assets/optimized/hero_equipment_mp_henchman.webp' },
