@@ -5,9 +5,9 @@ import {
   SPELLS,
   HEROES,
   buildFallbackDataUri,
-} from './data.js';
-import { SoundEngine } from './audio.js';
-import { RouletteWheel } from './wheel.js';
+} from './data.js?v=20261231c';
+import { SoundEngine } from './audio.js?v=20261231c';
+import { RouletteWheel } from './wheel.js?v=20261231c';
 
 /* ---------- Application State ---------- */
 const state = {
