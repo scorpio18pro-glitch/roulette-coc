@@ -5,9 +5,9 @@ import {
   SPELLS,
   HEROES,
   buildFallbackDataUri,
-} from './data.js?v=20261231c';
-import { SoundEngine } from './audio.js?v=20261231c';
-import { RouletteWheel } from './wheel.js?v=20261231c';
+} from './data.js?v=20261231d';
+import { SoundEngine } from './audio.js?v=20261231d';
+import { RouletteWheel } from './wheel.js?v=20261231d';
 
 /* ---------- Application State ---------- */
 const state = {
@@ -731,10 +731,16 @@ function autoFillCompleteArmy() {
 }
 
 /**
- * Builds the official Supercell Clash of Clans deep link to copy troops & spells in-game.
- * Format: https://link.clashofclans.com/en?action=CopyArmy&army=u{qty}x{id}-...s{qty}x{id}-...
+ * Builds the official Supercell Clash of Clans deep link to copy heroes, troops & spells in-game.
+ * Format: https://link.clashofclans.com/en?action=CopyArmy&army=h{heroIds}u{qty}x{id}-...s{qty}x{id}-...
+ * Omitting p/e on heroes preserves each player's own equipped gear and pets.
  */
 function buildCocArmyLink() {
+  const heroesSegment = state.heroesArmy
+    .filter((e) => typeof e.unit.cocId === 'number' && e.qty > 0)
+    .map((e) => `${e.unit.cocId}`)
+    .join('-');
+
   const troopsSegment = state.troopsArmy
     .filter((e) => typeof e.unit.cocId === 'number' && e.qty > 0)
     .map((e) => `${e.qty}x${e.unit.cocId}`)
@@ -745,7 +751,11 @@ function buildCocArmyLink() {
     .map((e) => `${e.qty}x${e.unit.cocId}`)
     .join('-');
 
-  const armyParam = `${troopsSegment ? `u${troopsSegment}` : ''}${spellsSegment ? `s${spellsSegment}` : ''}`;
+  const armyParam =
+    `${heroesSegment ? `h${heroesSegment}` : ''}` +
+    `${troopsSegment ? `u${troopsSegment}` : ''}` +
+    `${spellsSegment ? `s${spellsSegment}` : ''}`;
+
   if (!armyParam) return '';
 
   return `https://link.clashofclans.com/en?action=CopyArmy&army=${armyParam}`;

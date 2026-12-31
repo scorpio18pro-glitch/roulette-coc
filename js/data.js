@@ -566,6 +566,7 @@ export const SPELLS = [
 export const HEROES = [
   {
     id: 'barbarian_king',
+    cocId: 0,
     nameFr: 'Roi des Barbares',
     nameEn: 'Barbarian King',
     space: 1,
@@ -578,6 +579,7 @@ export const HEROES = [
   },
   {
     id: 'archer_queen',
+    cocId: 1,
     nameFr: 'Reine des Archers',
     nameEn: 'Archer Queen',
     space: 1,
@@ -590,6 +592,7 @@ export const HEROES = [
   },
   {
     id: 'minion_prince',
+    cocId: 6,
     nameFr: 'Prince Gargouille',
     nameEn: 'Minion Prince',
     space: 1,
@@ -602,6 +605,7 @@ export const HEROES = [
   },
   {
     id: 'grand_warden',
+    cocId: 2,
     nameFr: 'Grand Gardien',
     nameEn: 'Grand Warden',
     space: 1,
@@ -614,6 +618,7 @@ export const HEROES = [
   },
   {
     id: 'royal_champion',
+    cocId: 4,
     nameFr: 'Championne Royale',
     nameEn: 'Royal Champion',
     space: 1,
