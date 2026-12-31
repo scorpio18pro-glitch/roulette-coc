@@ -921,7 +921,8 @@ export const HERO_EQUIPMENT = [
   { id: 'giant_gauntlet',   cocId: 10, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Gantelet géant',         nameEn: 'Giant Gauntlet',    image: './assets/optimized/hero_equipment_bq_giant_gauntlet.webp' },
   { id: 'spiky_ball',       cocId: 14, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Boule à pointes',        nameEn: 'Spiky Ball',        image: './assets/optimized/hero_equipment_bk_spiky_ball.webp' },
   { id: 'snake_bracelet',   cocId: 32, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Bracelet serpent',       nameEn: 'Snake Bracelet',    image: './assets/optimized/hero_equipment_bk_snakebracelet.webp' },
-  { id: 'stick_horse',      cocId: 51, heroId: 'barbarian_king', rarity: 'epic',   minTh: 8,  nameFr: 'Cheval-bâton',           nameEn: 'Stick Horse',       image: './assets/optimized/herogear_bk_stickfirehorse.webp' },
+  { id: 'stick_horse',      cocId: 51, heroId: 'barbarian_king', rarity: 'epic',      minTh: 8,  nameFr: 'Cheval-bâton',           nameEn: 'Stick Horse',       image: './assets/optimized/herogear_bk_stickfirehorse.webp' },
+  { id: 'blizzard_axe',     cocId: 63, heroId: 'barbarian_king', rarity: 'legendary', minTh: 8,  nameFr: 'Hache tempétueuse',      nameEn: 'Blizzard Axe',      image: './assets/optimized/hero_equipement_bk_blizzard_axe.webp' },
 
   // Archer Queen (cocId hero: 1)
   { id: 'archer_puppet',     cocId: 2,  heroId: 'archer_queen', rarity: 'common', minTh: 8,  nameFr: 'Marionnette archère',  nameEn: 'Archer Puppet',     image: './assets/optimized/hero_equipment_aq_archer_puppet.webp' },
@@ -931,6 +932,7 @@ export const HERO_EQUIPMENT = [
   { id: 'frozen_arrow',      cocId: 15, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Flèche glaciale',      nameEn: 'Frozen Arrow',      image: './assets/optimized/hero_equipment_aq_frozen_arrow.webp' },
   { id: 'magic_mirror',      cocId: 39, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Miroir magique',       nameEn: 'Magic Mirror',      image: './assets/optimized/hero_equipment_aq_magic_mirror.webp' },
   { id: 'action_figure',     cocId: 48, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Figurine articulée',   nameEn: 'Action Figure',     image: './assets/optimized/hero_equipment_aq_wweactionfigure.webp' },
+  { id: 'monolith_arrow',    cocId: 16, heroId: 'archer_queen', rarity: 'epic',   minTh: 8,  nameFr: 'Flèche monolithe',     nameEn: 'Monolith Arrow',    image: './assets/optimized/hero_equipment_aq_monolitharrow.webp' },
 
   // Minion Prince (cocId hero: 6)
   { id: 'henchmen_puppet', cocId: 42, heroId: 'minion_prince', rarity: 'common', minTh: 9,  nameFr: 'Marionnette sbires',  nameEn: 'Henchmen Puppet', image: './assets/optimized/hero_equipment_mp_henchman.webp' },

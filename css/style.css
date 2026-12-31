@@ -880,6 +880,13 @@ button:disabled {
   color: #E9D5FF;
 }
 
+.loadout-tag.legendary {
+  border-color: rgba(56, 189, 248, 0.72);
+  background: linear-gradient(90deg, rgba(14, 116, 144, 0.28), rgba(232, 184, 75, 0.18));
+  color: #FDE68A;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+}
+
 .loadout-tag.pet {
   border-color: rgba(56, 189, 248, 0.38);
   color: #BAE6FD;
@@ -895,6 +902,10 @@ button:disabled {
 
 .loadout-tag.epic .loadout-dot {
   background: #C084FC;
+}
+
+.loadout-tag.legendary .loadout-dot {
+  background: #38BDF8;
 }
 
 .loadout-tag.pet .loadout-dot {

@@ -7,9 +7,9 @@ import {
   HERO_EQUIPMENT,
   HERO_PETS,
   buildFallbackDataUri,
-} from './data.js?v=20261231j';
-import { SoundEngine } from './audio.js?v=20261231j';
-import { RouletteWheel } from './wheel.js?v=20261231j';
+} from './data.js?v=20261231k';
+import { SoundEngine } from './audio.js?v=20261231k';
+import { RouletteWheel } from './wheel.js?v=20261231k';
 
 /* ---------- Application State ---------- */
 const state = {
@@ -567,7 +567,13 @@ function renderArmyGrid(container, armyList, phase) {
         if (hasEq) {
           entry.equipment.forEach((eq) => {
             const tag = document.createElement('div');
-            tag.className = `loadout-tag${eq.rarity === 'epic' ? ' epic' : ''}`;
+            const rarityClass =
+              eq.rarity === 'legendary'
+                ? ' legendary'
+                : eq.rarity === 'epic'
+                  ? ' epic'
+                  : '';
+            tag.className = `loadout-tag${rarityClass}`;
             if (eq.image) {
               const icon = document.createElement('img');
               icon.className = 'loadout-icon';
@@ -1133,7 +1139,7 @@ document.querySelectorAll('.eq-btn').forEach((btn) => {
       showToast(
         state.equipmentMode === 'common'
           ? 'Équipements héros : Communs uniquement'
-          : 'Équipements héros : Tous (avec Épiques)'
+          : 'Équipements héros : Tous (Épiques & Légendaires)'
       );
     }
   });
