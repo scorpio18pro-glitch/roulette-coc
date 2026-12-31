@@ -93,7 +93,7 @@ export const TROOPS = [
     type: 'elixir',
     filler: true,
     balancedMax: 10,
-    image: null, // Not in PNG pack -> uses clean built-in SVG emblem fallback
+    image: './assets/optimized/wall_breaker.webp',
   },
   {
     id: 'balloon',
@@ -336,6 +336,30 @@ export const TROOPS = [
     image: './assets/optimized/apprentice_warden.webp',
   },
   {
+    id: 'electro_titan',
+    cocId: 95,
+    nameFr: 'Électro-Titan',
+    nameEn: 'Electro Titan',
+    space: 32,
+    minTh: 14,
+    type: 'elixir',
+    filler: false,
+    balancedMax: 4,
+    image: './assets/optimized/electro_titan.webp',
+  },
+  {
+    id: 'druid',
+    cocId: 123,
+    nameFr: 'Druide',
+    nameEn: 'Druid',
+    space: 16,
+    minTh: 14,
+    type: 'dark',
+    filler: false,
+    balancedMax: 5,
+    image: './assets/optimized/druid_hv_01_grass.webp',
+  },
+  {
     id: 'root_rider',
     cocId: 110,
     nameFr: 'Chevaucheuse de racines',
@@ -346,6 +370,18 @@ export const TROOPS = [
     filler: false,
     balancedMax: 5,
     image: './assets/optimized/root_rider.webp',
+  },
+  {
+    id: 'thrower',
+    cocId: 132,
+    nameFr: 'Lanceur',
+    nameEn: 'Thrower',
+    space: 16,
+    minTh: 16,
+    type: 'elixir',
+    filler: false,
+    balancedMax: 6,
+    image: './assets/optimized/thrower_05_grass.webp',
   },
 ];
 
@@ -509,6 +545,19 @@ export const SUPER_TROOPS = [
     filler: false,
     balancedMax: 2,
     image: './assets/optimized/super_ice_hound.webp',
+  },
+  {
+    id: 'super_yeti',
+    cocId: 147,
+    nameFr: 'Super Yéti',
+    nameEn: 'Super Yeti',
+    space: 35,
+    minTh: 13,
+    type: 'elixir',
+    isSuper: true,
+    filler: false,
+    balancedMax: 3,
+    image: './assets/optimized/icon_super_yeti.webp',
   },
   {
     id: 'super_bowler',
@@ -889,7 +938,7 @@ export const HERO_EQUIPMENT = [
   { id: 'metal_pants',     cocId: 44, heroId: 'minion_prince', rarity: 'common', minTh: 10, nameFr: 'Pantalon de métal',   nameEn: 'Metal Pants',     image: './assets/optimized/heroequipment_mp_ironpants.webp' },
   { id: 'noble_iron',      cocId: 47, heroId: 'minion_prince', rarity: 'common', minTh: 12, nameFr: 'Fer noble',           nameEn: 'Noble Iron',      image: './assets/optimized/hero_equipment_mp_powerpump.webp' },
   { id: 'dark_crown',      cocId: 35, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Couronne sombre',     nameEn: 'Dark Crown',      image: './assets/optimized/herogear_mp_darkcrown_2k.webp' },
-  { id: 'meteor_staff',    cocId: 49, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Bâton météore',       nameEn: 'Meteor Staff',    image: null },
+  { id: 'meteor_staff',    cocId: 49, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Bâton météore',       nameEn: 'Meteor Staff',    image: './assets/optimized/herogear_mp_meteoritesceptre.webp' },
   { id: 'portal_pendant',  cocId: 61, heroId: 'minion_prince', rarity: 'epic',   minTh: 9,  nameFr: 'Pendentif portail',   nameEn: 'Portal Pendant',  image: './assets/optimized/hero_equipement_portal_pendant.webp' },
 
   // Grand Warden (cocId hero: 2)
@@ -899,7 +948,7 @@ export const HERO_EQUIPMENT = [
   { id: 'healing_tome',    cocId: 34, heroId: 'grand_warden', rarity: 'common', minTh: 13, nameFr: 'Tome de soin',         nameEn: 'Healing Tome',    image: './assets/optimized/hero_equipment_gw_healing_tome.webp' },
   { id: 'fireball',        cocId: 22, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Boule de feu',         nameEn: 'Fireball',        image: './assets/optimized/hero_equipment_gw_fireball.webp' },
   { id: 'lavaloon_puppet', cocId: 41, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Marionnette molosse',  nameEn: 'Lavaloon Puppet', image: './assets/optimized/hero_equipement_lavaloonpuppet.webp' },
-  { id: 'heroic_torch',    cocId: 19, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Torche héroïque',      nameEn: 'Heroic Torch',    image: null },
+  { id: 'heroic_torch',    cocId: 19, heroId: 'grand_warden', rarity: 'epic',   minTh: 11, nameFr: 'Torche héroïque',      nameEn: 'Heroic Torch',    image: './assets/optimized/herogear_gw_olympic_torch_hh0000.webp' },
 
   // Royal Champion (cocId hero: 4)
   { id: 'seeking_shield',   cocId: 6,  heroId: 'royal_champion', rarity: 'common', minTh: 13, nameFr: 'Bouclier chercheur',  nameEn: 'Seeking Shield',   image: './assets/optimized/hero_equipment_rc_seeking_shield.webp' },
