@@ -85,11 +85,11 @@
         </div>
       </div>
 
-      <!-- Phase Tabs: Troops / Spells -->
+      <!-- Phase Tabs: Troops / Spells / Heroes -->
       <div class="phase-grid">
         <button type="button" id="tabTroops" class="phase-tab active" data-phase="troops">
           <div class="phase-tab-head">
-            <span class="phase-name">Camps Militaires (Troupes)</span>
+            <span class="phase-name">Troupes</span>
             <span id="troopsCounter" class="phase-counter">0 / 200</span>
           </div>
           <div class="progress-track">
@@ -99,11 +99,21 @@
 
         <button type="button" id="tabSpells" class="phase-tab" data-phase="spells">
           <div class="phase-tab-head">
-            <span class="phase-name">Usine de Sorts</span>
+            <span class="phase-name">Sorts</span>
             <span id="spellsCounter" class="phase-counter">0 / 7</span>
           </div>
           <div class="progress-track">
             <div id="spellsProgress" class="progress-fill"></div>
+          </div>
+        </button>
+
+        <button type="button" id="tabHeroes" class="phase-tab" data-phase="heroes">
+          <div class="phase-tab-head">
+            <span class="phase-name">Héros</span>
+            <span id="heroesCounter" class="phase-counter">0 / 2</span>
+          </div>
+          <div class="progress-track">
+            <div id="heroesProgress" class="progress-fill"></div>
           </div>
         </button>
       </div>
@@ -186,14 +196,14 @@
         <span>Spin Rapide</span>
       </button>
 
-      <button type="button" id="btnAutoFill" class="btn btn-secondary">
+      <button type="button" id="btnAutoFill" class="btn btn-secondary" title="Génère ou complète d'un coup Troupes + Sorts + Héros">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="16 3 21 3 21 8"/>
           <line x1="4" y1="20" x2="21" y2="3"/>
           <polyline points="21 16 21 21 16 21"/>
           <line x1="15" y1="15" x2="21" y2="21"/>
         </svg>
-        <span>Remplir le reste auto</span>
+        <span>Armée Complète Auto</span>
       </button>
 
       <button type="button" id="btnCopyDiscord" class="btn btn-gold">
@@ -246,6 +256,17 @@
           <button type="button" id="btnClearSpells" class="icon-btn">Vider sorts</button>
         </div>
         <div id="spellsGrid" class="cards-grid"></div>
+      </div>
+
+      <div class="army-section">
+        <div class="army-section-head">
+          <h3 class="army-section-title">
+            <span>Héros</span>
+            <span id="armyHeroesPill" class="army-cap-pill">0 / 2</span>
+          </h3>
+          <button type="button" id="btnClearHeroes" class="icon-btn">Vider héros</button>
+        </div>
+        <div id="heroesGrid" class="cards-grid"></div>
       </div>
     </section>
   </div>

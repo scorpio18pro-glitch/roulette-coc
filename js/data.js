@@ -4,16 +4,16 @@
  */
 
 export const TOWN_HALLS = [
-  { th: 7,  label: 'TH7',  troopCap: 200, spellCap: 6  },
-  { th: 8,  label: 'TH8',  troopCap: 200, spellCap: 7  },
-  { th: 9,  label: 'TH9',  troopCap: 220, spellCap: 9  },
-  { th: 10, label: 'TH10', troopCap: 240, spellCap: 11 },
-  { th: 11, label: 'TH11', troopCap: 260, spellCap: 11 },
-  { th: 12, label: 'TH12', troopCap: 280, spellCap: 11 },
-  { th: 13, label: 'TH13', troopCap: 300, spellCap: 11 },
-  { th: 14, label: 'TH14', troopCap: 300, spellCap: 11 },
-  { th: 15, label: 'TH15', troopCap: 320, spellCap: 11 },
-  { th: 16, label: 'TH16', troopCap: 320, spellCap: 11 },
+  { th: 7,  label: 'TH7',  troopCap: 200, spellCap: 6,  heroCap: 1 },
+  { th: 8,  label: 'TH8',  troopCap: 200, spellCap: 7,  heroCap: 2 },
+  { th: 9,  label: 'TH9',  troopCap: 220, spellCap: 9,  heroCap: 2 },
+  { th: 10, label: 'TH10', troopCap: 240, spellCap: 11, heroCap: 2 },
+  { th: 11, label: 'TH11', troopCap: 260, spellCap: 11, heroCap: 3 },
+  { th: 12, label: 'TH12', troopCap: 280, spellCap: 11, heroCap: 3 },
+  { th: 13, label: 'TH13', troopCap: 300, spellCap: 11, heroCap: 4 },
+  { th: 14, label: 'TH14', troopCap: 300, spellCap: 11, heroCap: 4 },
+  { th: 15, label: 'TH15', troopCap: 320, spellCap: 11, heroCap: 4 },
+  { th: 16, label: 'TH16', troopCap: 320, spellCap: 11, heroCap: 4 },
 ];
 
 export const TOURNAMENT_ROUNDS = [
@@ -560,18 +560,103 @@ export const SPELLS = [
 ];
 
 /**
+ * Heroes dataset (Home Village Hero Hall)
+ * Each hero occupies 1 active hero slot (unique, max x1).
+ */
+export const HEROES = [
+  {
+    id: 'barbarian_king',
+    nameFr: 'Roi des Barbares',
+    nameEn: 'Barbarian King',
+    space: 1,
+    minTh: 7,
+    type: 'hero',
+    accent: '#E8B84B',
+    monogram: 'BK',
+    balancedMax: 1,
+    image: null,
+  },
+  {
+    id: 'archer_queen',
+    nameFr: 'Reine des Archers',
+    nameEn: 'Archer Queen',
+    space: 1,
+    minTh: 8,
+    type: 'hero',
+    accent: '#C084FC',
+    monogram: 'AQ',
+    balancedMax: 1,
+    image: null,
+  },
+  {
+    id: 'minion_prince',
+    nameFr: 'Prince Gargouille',
+    nameEn: 'Minion Prince',
+    space: 1,
+    minTh: 9,
+    type: 'dark',
+    accent: '#60A5FA',
+    monogram: 'MP',
+    balancedMax: 1,
+    image: null,
+  },
+  {
+    id: 'grand_warden',
+    nameFr: 'Grand Gardien',
+    nameEn: 'Grand Warden',
+    space: 1,
+    minTh: 11,
+    type: 'elixir',
+    accent: '#F59E0B',
+    monogram: 'GW',
+    balancedMax: 1,
+    image: null,
+  },
+  {
+    id: 'royal_champion',
+    nameFr: 'Championne Royale',
+    nameEn: 'Royal Champion',
+    space: 1,
+    minTh: 13,
+    type: 'dark',
+    accent: '#EF4444',
+    monogram: 'RC',
+    balancedMax: 1,
+    image: null,
+  },
+  {
+    id: 'dragon_duke',
+    nameFr: 'Duc Dragon',
+    nameEn: 'Dragon Duke',
+    space: 1,
+    minTh: 15,
+    type: 'dark',
+    accent: '#F97316',
+    monogram: 'DD',
+    balancedMax: 1,
+    image: null,
+  },
+];
+
+/**
  * Generates a crisp data-URI SVG fallback when an icon is missing or fails to load.
  */
 export function buildFallbackDataUri(unit) {
-  const initials = unit.nameFr
+  const initials = unit.monogram || unit.nameFr
     .split(/[\s-]+/)
     .map((w) => w[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
 
-  const accent = unit.type === 'dark' ? '#9B5DE5' : '#E8B84B';
-  const bg = unit.type === 'dark' ? '#1B1429' : '#211B10';
+  const isHero = unit.type === 'hero' || HEROES.some((h) => h.id === unit.id);
+  const accent = unit.accent || (unit.type === 'dark' ? '#9B5DE5' : '#E8B84B');
+  const bg = unit.type === 'dark' ? '#1B1429' : isHero ? '#241B12' : '#211B10';
+  const subText = isHero ? 'HÉROS' : `${unit.space} PL.`;
+
+  const crownMarkup = isHero
+    ? `<path d="M84 68 L98 44 L128 60 L158 44 L172 68 Z" fill="${accent}" fill-opacity="0.9"/>`
+    : `<polygon points="128,36 196,74 196,154 128,216 60,154 60,74" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="4"/>`;
 
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
@@ -582,9 +667,9 @@ export function buildFallbackDataUri(unit) {
         </linearGradient>
       </defs>
       <rect x="8" y="8" width="240" height="240" rx="34" fill="url(#g)" stroke="${accent}" stroke-width="6"/>
-      <polygon points="128,36 196,74 196,154 128,216 60,154 60,74" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="4"/>
-      <text x="128" y="144" text-anchor="middle" font-family="Rajdhani, system-ui, sans-serif" font-weight="700" font-size="78" fill="#F4F6FA">${initials}</text>
-      <text x="128" y="186" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="20" fill="${accent}">${unit.space} PL.</text>
+      ${crownMarkup}
+      <text x="128" y="148" text-anchor="middle" font-family="Rajdhani, system-ui, sans-serif" font-weight="700" font-size="78" fill="#F4F6FA">${initials}</text>
+      <text x="128" y="192" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="${accent}">${subText}</text>
     </svg>
   `.trim();
 
