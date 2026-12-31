@@ -267,10 +267,13 @@ export class RouletteWheel {
 
     const img = this.imageCache.get(unit.id);
     if (img && img.complete && img.naturalWidth > 0) {
+      const scale = Math.min(iconSize / img.naturalWidth, iconSize / img.naturalHeight);
+      const drawW = img.naturalWidth * scale;
+      const drawH = img.naturalHeight * scale;
       ctx.save();
       ctx.translate(iconDist, 0);
       ctx.rotate(Math.PI / 2);
-      ctx.drawImage(img, -iconSize / 2, -iconSize / 2, iconSize, iconSize);
+      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
       ctx.restore();
     }
 

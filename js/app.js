@@ -1,6 +1,5 @@
 import {
   TOWN_HALLS,
-  TOURNAMENT_ROUNDS,
   TROOPS,
   SUPER_TROOPS,
   SPELLS,
@@ -8,15 +7,14 @@ import {
   HERO_EQUIPMENT,
   HERO_PETS,
   buildFallbackDataUri,
-} from './data.js?v=20261231i';
-import { SoundEngine } from './audio.js?v=20261231i';
-import { RouletteWheel } from './wheel.js?v=20261231i';
+} from './data.js?v=20261231j';
+import { SoundEngine } from './audio.js?v=20261231j';
+import { RouletteWheel } from './wheel.js?v=20261231j';
 
 /* ---------- Application State ---------- */
 const state = {
   th: 8,                    // Default TH8
   showHighTh: false,        // Toggle for TH12-TH16
-  round: 'quarters',        // 'quarters' | 'semis' | 'finals'
   mode: 'balanced',         // 'balanced' | 'chaos'
   noDuplicates: true,
   superTroopsEnabled: false,// Super Sauna (TH11+, max 2 distinct Super Troops per army)
@@ -88,6 +86,8 @@ const el = {
   heroesGrid: document.getElementById('heroesGrid'),
 
   btnObsMode: document.getElementById('btnObsMode'),
+  headerModeBadge: document.getElementById('headerModeBadge'),
+  headerModeText: document.getElementById('headerModeText'),
   btnMute: document.getElementById('btnMute'),
   iconSoundOn: document.getElementById('iconSoundOn'),
   iconSoundOff: document.getElementById('iconSoundOff'),
@@ -761,8 +761,12 @@ function renderWheelsAndControls() {
     el.btnOpenCoc.setAttribute('aria-disabled', 'true');
   }
   el.chkNoDuplicates.disabled = state.busy;
+  el.headerModeBadge.disabled = state.busy;
+  el.headerModeBadge.classList.toggle('balanced', state.mode === 'balanced');
+  el.headerModeBadge.classList.toggle('chaos', state.mode === 'chaos');
+  el.headerModeText.textContent = state.mode === 'balanced' ? 'Équilibré' : 'Chaos Total';
 
-  document.querySelectorAll('.seg-btn, .round-btn, .phase-tab').forEach((b) => {
+  document.querySelectorAll('.seg-btn, .phase-tab').forEach((b) => {
     b.disabled = state.busy;
   });
 }
@@ -1096,39 +1100,22 @@ el.btnToggleHighTh.addEventListener('click', () => {
   renderThButtons();
 });
 
-document.querySelectorAll('.round-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (state.busy) return;
-    const roundId = btn.dataset.round;
-    const roundCfg = TOURNAMENT_ROUNDS.find((r) => r.id === roundId);
-    if (!roundCfg) return;
+function setMode(nextMode) {
+  if (state.busy || nextMode === state.mode) return;
+  state.mode = nextMode;
+  document.querySelectorAll('.seg-btn').forEach((b) =>
+    b.classList.toggle('active', b.dataset.mode === state.mode)
+  );
+  renderWheelsAndControls();
+  showToast(`Difficulté : ${state.mode === 'balanced' ? 'Équilibré' : 'Chaos Total'}`);
+}
 
-    state.round = roundId;
-    state.mode = roundCfg.defaultMode;
-
-    document.querySelectorAll('.round-btn').forEach((b) =>
-      b.classList.toggle('active', b.dataset.round === roundId)
-    );
-    document.querySelectorAll('.seg-btn').forEach((b) =>
-      b.classList.toggle('active', b.dataset.mode === state.mode)
-    );
-
-    renderWheelsAndControls();
-    showToast(
-      `${roundCfg.label} — Mode ${state.mode === 'balanced' ? 'Équilibré' : 'Chaos Total'}`
-    );
-  });
+el.headerModeBadge.addEventListener('click', () => {
+  setMode(state.mode === 'balanced' ? 'chaos' : 'balanced');
 });
 
 document.querySelectorAll('.seg-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (state.busy) return;
-    state.mode = btn.dataset.mode;
-    document.querySelectorAll('.seg-btn').forEach((b) =>
-      b.classList.toggle('active', b.dataset.mode === state.mode)
-    );
-    renderWheelsAndControls();
-  });
+  btn.addEventListener('click', () => setMode(btn.dataset.mode));
 });
 
 document.querySelectorAll('.eq-btn').forEach((btn) => {

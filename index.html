@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/style.css?v=20261231i" />
+  <link rel="stylesheet" href="./css/style.css?v=20261231j" />
 </head>
 <body>
   <div class="app-shell">
@@ -31,11 +31,10 @@
       </div>
 
       <div class="topbar-actions">
-        <div class="round-selector" role="group" aria-label="Phase du tournoi">
-          <button type="button" class="round-btn active" data-round="quarters">Quarts</button>
-          <button type="button" class="round-btn" data-round="semis">Demies</button>
-          <button type="button" class="round-btn" data-round="finals">Finale</button>
-        </div>
+        <button type="button" id="headerModeBadge" class="mode-badge balanced" title="Cliquer pour basculer entre Équilibré et Chaos Total">
+          <span class="mode-badge-dot" aria-hidden="true"></span>
+          <span id="headerModeText">Équilibré</span>
+        </button>
 
         <button type="button" id="btnObsMode" class="icon-btn" title="Mode compact OBS / YouTube">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -299,6 +298,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=20261231i"></script>
+  <script type="module" src="./js/app.js?v=20261231j"></script>
 </body>
 </html>
